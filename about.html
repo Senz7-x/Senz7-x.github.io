@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>关于 · 猜与想</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ 与首页一致的视觉变量 ============ */
+:root{
+  --ink:#0b0c10;--bone:#e9e5db;--waste:#8c8577;--blood:#8e2230;--ember:#b5613a;
+  --hair:rgba(233,229,219,.15);--glass:rgba(17,19,25,.58);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --latin:"Cormorant Garamond",Georgia,serif;
+  --mono:ui-monospace,Consolas,monospace;
+}
+/* 文字选中：清透的血色，聚焦/失焦保持同一颜色 */
+::selection{background:rgba(166,48,64,.42);color:#f5efe4;}
+::-moz-selection{background:rgba(166,48,64,.42);color:#f5efe4;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;min-height:100vh;color:var(--bone);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:14px;line-height:1.85;-webkit-font-smoothing:antialiased;
+}
+.sky{position:fixed;inset:0;z-index:-2;background:url('wasteland-bg-web.jpg') center 42%/cover fixed no-repeat;}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,16,.84),rgba(11,12,16,.94));}
+.grain{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* 顶部返回栏 */
+.header{position:sticky;top:0;z-index:20;}
+.topbar{max-width:1000px;margin:0 auto;padding:16px 22px 0;}
+.topbar-inner{
+  min-height:64px;padding:12px 22px;border-radius:12px 12px 4px 4px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(30,33,42,.9),rgba(14,16,21,.86));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(233,229,219,.18),inset 0 0 24px rgba(142,34,48,.10),
+             0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(233,229,219,.14),0 10px 30px rgba(0,0,0,.45);
+}
+.brand{font-family:var(--serif);font-size:17px;font-weight:300;letter-spacing:.24em;text-decoration:none;color:var(--bone);}
+.back{
+  display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:12px;letter-spacing:.14em;
+  color:var(--waste);text-decoration:none;padding:6px 16px;border-radius:5px;transition:.2s;
+  box-shadow:inset 0 0 0 1px rgba(233,229,219,.18);
+}
+.back:hover{color:var(--bone);box-shadow:inset 0 0 0 1px var(--blood);}
+.back .arrow{font-family:var(--latin);font-size:15px;}
+
+/* ============ 主体：单列滑动，卡片居中收窄 ============ */
+.wrap{max-width:1000px;margin:0 auto;padding:40px 22px 70px;}
+.page-title{font-family:var(--serif);font-weight:300;font-size:clamp(26px,4.5vw,38px);
+  letter-spacing:.22em;text-align:center;margin:6px 0 44px;}
+.blocks-grid{display:flex;flex-direction:column;gap:22px;width:100%;max-width:660px;margin:0 auto;}
+.block{
+  position:relative;padding:30px 34px 32px;border-radius:5px;
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  box-shadow:inset 0 1px 0 rgba(233,229,219,.16),inset 0 0 34px rgba(142,34,48,.07),
+             0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(233,229,219,.13),0 10px 28px rgba(0,0,0,.45);
+}
+.block h2{font-family:var(--serif);font-weight:300;font-size:21px;letter-spacing:.12em;margin:0 0 12px;}
+.block .rule{height:1px;background:linear-gradient(90deg,var(--hair),transparent);margin:0 0 16px;}
+.block p{color:#918b82;font-size:15px;line-height:2.05;letter-spacing:.02em;margin:0;}
+.block p:last-child{margin-bottom:0;}
+
+/* 友链板块 */
+.link-row{display:flex;align-items:baseline;gap:12px;padding:11px 0;border-bottom:1px solid rgba(233,229,219,.08);text-decoration:none;transition:.2s;}
+.link-row:last-child{border-bottom:none;}
+.link-row .lname{font-family:var(--serif);font-size:15px;letter-spacing:.08em;color:var(--bone);transition:color .2s;}
+.link-row:hover .lname{color:var(--blood);}
+.link-row .larr{margin-left:auto;font-family:var(--latin);color:#6f6a62;transition:transform .2s,color .2s;}
+.link-row:hover .larr{transform:translate(3px,-3px);color:var(--blood);}
+
+@keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.wrap{animation:fade .6s ease both;}
+
+@media(max-width:760px){
+  .wrap{padding:28px 14px 56px;}
+  .blocks-grid{gap:14px;}
+  .block{padding:26px 22px 30px;}
+  .block p{font-size:14px;}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="grain"></div>
+
+<div class="header">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="wolf-moon-site.html#home">猜与想</a>
+      <div class="nav-actions">
+        <a class="back" href="wolf-moon-site.html#home" onclick="location.href='wolf-moon-site.html#home';return false;"><span class="arrow">←</span>返回</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <h1 class="page-title">关于</h1>
+  <div class="blocks-grid" id="blocks"></div>
+</div>
+
+<script>
+/* ============================================================
+   关于页板块：和首页同款双列网格，可放任意多个板块。
+   每个板块是数组里的一项 { ... }，两种类型：
+
+   1) 文字板块（介绍/随想，可放多段）：
+      { type:"text", title:"标题", span:true, paras:["第一段","第二段"] }
+      span:true 表示这块横跨整行；不想跨行就删掉这一项。
+   2) 友链板块：
+      { type:"links", title:"友链", items:[
+          { name:"站点名", url:"https://..." }
+      ]}
+
+   想加板块就复制一项改内容；想删就删掉那一项；想调顺序就上下挪动。
+   ============================================================ */
+var BLOCKS = [
+  { type:"text", title:"关于我", paras:[
+    "你好，我是森之。我爱这个世界。"
+  ]},
+
+  { type:"text", title:"关于这里", paras:[
+    "只是一片不稳定的荒原。"
+  ]},
+
+  { type:"links", title:"友链", items:[] }
+];
+
+function head(b){
+  return '<h2>'+b.title+'</h2><div class="rule"></div>';
+}
+function renderBlock(b){
+  if(b.type === 'links'){
+    if(!b.items || b.items.length === 0) return '';  /* 没有链接时整块不显示，填回链接会自动出现 */
+    var rows = b.items.map(function(it){
+      return '<a class="link-row" href="'+it.url+'" target="_blank" rel="noopener">'+
+               '<span class="lname">'+it.name+'</span>'+
+               '<span class="larr">↗</span>'+
+             '</a>';
+    }).join('');
+    return '<section class="block">'+head(b)+rows+'</section>';
+  }
+  var paras = b.paras.map(function(t){ return '<p>'+t+'</p>'; }).join('');
+  return '<section class="block">'+head(b)+paras+'</section>';
+}
+document.getElementById('blocks').innerHTML = BLOCKS.map(renderBlock).join('');
+</script>
+</body>
+</html>

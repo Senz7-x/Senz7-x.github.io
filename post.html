@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文章 · 猜与想</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Noto+Serif+SC:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ============ 与首页一致的视觉变量 ============ */
+:root{
+  --ink:#0b0c10;--bone:#e9e5db;--waste:#8c8577;--blood:#8e2230;--ember:#b5613a;
+  --hair:rgba(233,229,219,.15);--glass:rgba(17,19,25,.58);
+  --serif:"Noto Serif SC","Songti SC","STSong",serif;
+  --latin:"Cormorant Garamond",Georgia,serif;
+  --mono:ui-monospace,Consolas,monospace;
+}
+/* 文字选中：清透的血色，聚焦/失焦保持同一颜色 */
+::selection{background:rgba(166,48,64,.42);color:#f5efe4;}
+::-moz-selection{background:rgba(166,48,64,.42);color:#f5efe4;}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;min-height:100vh;color:var(--bone);
+  font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
+  font-size:15px;line-height:1.9;-webkit-font-smoothing:antialiased;
+}
+.sky{position:fixed;inset:0;z-index:-2;background:url('wasteland-bg-web.jpg') center 42%/cover fixed no-repeat;}
+.sky::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,12,16,.84),rgba(11,12,16,.94));}
+.grain{position:fixed;inset:0;z-index:99;pointer-events:none;opacity:.06;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+
+/* 顶部返回栏 */
+.header{position:sticky;top:0;z-index:20;}
+.topbar{max-width:880px;margin:0 auto;padding:16px 22px 0;}
+.topbar-inner{
+  min-height:64px;padding:12px 22px;border-radius:12px 12px 4px 4px;
+  display:flex;align-items:center;justify-content:space-between;
+  background:linear-gradient(180deg,rgba(30,33,42,.9),rgba(14,16,21,.86));
+  backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);
+  box-shadow:inset 0 1px 0 rgba(233,229,219,.18),inset 0 0 24px rgba(142,34,48,.10),
+             0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(233,229,219,.14),0 10px 30px rgba(0,0,0,.45);
+}
+.brand{font-family:var(--serif);font-size:17px;font-weight:300;letter-spacing:.24em;text-decoration:none;color:var(--bone);}
+.brand small{display:block;font-family:var(--latin);font-size:9px;letter-spacing:.34em;color:var(--waste);margin-top:2px;}
+.back{
+  display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:12px;letter-spacing:.14em;
+  color:var(--waste);text-decoration:none;padding:6px 16px;border-radius:5px;transition:.2s;
+  box-shadow:inset 0 0 0 1px rgba(233,229,219,.18);
+}
+.back:hover{color:var(--bone);box-shadow:inset 0 0 0 1px var(--blood);}
+.back .arrow{font-family:var(--latin);font-size:15px;}
+.nav-actions{display:flex;align-items:center;gap:10px;}
+
+/* 文章主体 */
+.wrap{max-width:880px;margin:0 auto;padding:40px 22px 70px;}
+.article-card{
+  background:var(--glass);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  border-radius:5px;padding:52px 56px 58px;
+  box-shadow:inset 0 1px 0 rgba(233,229,219,.16),inset 0 0 34px rgba(142,34,48,.07),
+             0 0 0 1px rgba(0,0,0,.9),0 0 0 2px rgba(233,229,219,.13),0 12px 32px rgba(0,0,0,.5);
+}
+.art-date{font-family:var(--mono);font-size:11px;letter-spacing:.12em;color:#6f6a62;}
+.art-title{
+  font-family:var(--serif);font-weight:300;font-size:clamp(26px,4.5vw,40px);
+  letter-spacing:.12em;line-height:1.5;margin:14px 0 26px;
+}
+.art-rule{height:1px;background:linear-gradient(90deg,var(--hair),transparent);margin:0 0 34px;}
+
+/* 分节小标题：参考 jiooobasement 的二级小标题分段，此处用本站的骨白衬线 + 血色短线 */
+.sec-h{
+  font-family:var(--serif);font-weight:400;font-size:20px;letter-spacing:.12em;
+  color:var(--bone);margin:40px 0 18px;padding-left:18px;position:relative;
+}
+.sec-h:first-child{margin-top:0;}
+.sec-h::before{content:"";position:absolute;left:0;top:.62em;width:10px;height:1px;background:var(--blood);}
+.art-body p{
+  color:#b7b0a4;font-size:15px;line-height:2.15;letter-spacing:.03em;margin:0 0 22px;text-align:justify;
+}
+.art-end{margin-top:44px;text-align:center;font-family:var(--latin);font-style:italic;font-size:14px;letter-spacing:.18em;color:#6f6a62;}
+/* 正文配图：自适应卡片宽度，圆角，居中 */
+.art-body img{display:block;max-width:100%;height:auto;margin:4px auto 22px;border-radius:4px;box-shadow:0 8px 24px rgba(0,0,0,.4);}
+
+/* 底部翻页 */
+.pager{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:26px;}
+.pager a{
+  display:flex;flex-direction:column;gap:4px;text-decoration:none;color:var(--waste);transition:.2s;
+  font-family:var(--serif);font-size:12px;letter-spacing:.08em;
+}
+.pager a:hover{color:var(--bone);}
+.pager a span{font-family:var(--mono);font-size:9px;letter-spacing:.1em;color:#5f5b55;}
+.pager .next{text-align:right;}
+.pager .placeholder{visibility:hidden;}
+.foot{text-align:center;padding:30px 0 10px;font-family:var(--latin);font-style:italic;font-size:13px;letter-spacing:.16em;color:#5f5b55;}
+
+@keyframes fade{from{opacity:0;transform:translateY(12px);}to{opacity:1;transform:none;}}
+.article-card{animation:fade .6s ease both;}
+
+@media(max-width:640px){
+  .article-card{padding:32px 22px 40px;}
+  .art-title{letter-spacing:.06em;}
+  .art-body p{font-size:14px;}
+  .sec-h{font-size:18px;}
+}
+</style>
+</head>
+<body>
+<div class="sky"></div>
+<div class="grain"></div>
+
+<div class="header">
+  <div class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="wolf-moon-site.html#home">猜与想</a>
+      <div class="nav-actions">
+        <a class="back" href="wolf-moon-site.html#home" onclick="location.href='wolf-moon-site.html#home';return false;"><span class="arrow">←</span>返回</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="wrap">
+  <article class="article-card">
+    <div class="art-date" id="artDate">2026.12.14</div>
+    <h1 class="art-title"><span id="artTitle">测试</span></h1>
+    <div class="art-rule"></div>
+    <div class="art-body" id="artBody"></div>
+    <div class="art-end">· 完 ·</div>
+  </article>
+
+  <nav class="pager">
+    <a class="prev" id="prevLink" href="#"><span>← 上一篇</span><b id="prevTitle"></b></a>
+    <a class="next" id="nextLink" href="#"><span>下一篇 →</span><b id="nextTitle"></b></a>
+  </nav>
+
+</div>
+
+<script>
+/* ============================================================
+   文章数据：每篇用 { } 包起来。
+   title = 文章标题，date = 日期。
+   sections = 正文分节，每一节 { h:"小标题", paras:["段落1","段落2"] }。
+   想改文字直接改引号里的内容；想加一节就复制一个 { h:..., paras:... }。
+   ============================================================ */
+var POSTS = [
+  {
+    date: "2026.12.14",
+    title: "测试",
+    sections: [
+      { h: "测测试试", paras: [
+        "你好。"
+      ]}
+    ]
+  },
+  {
+    date: "2026.12.14",
+    title: "测试：白鲸",
+    sections: [
+      { h: "白鲸之白", paras: [
+        "在认识赫尔曼·梅尔维尔及其所著的《白鲸》前，我首先认识的是故事其叙述者，准确来说并非认识，而只是一个道听途说的名字：以实玛利。",
+        "自此之后，“以实玛利”四个字偶尔便会萦绕在我心头，一路攀上唇间：以 实 玛 利......我没有在意它，为了予以说明，我想插入一件无关紧要的事：最近“奉献的灵魂重若千钧”这句话也常常凭空冒出，我实在想不起在何处读到过这句话，也不想深究诸如此类的dejavu，所以在读到小说开篇的第一句话“叫我以实玛利吧”时，我想：原来你在这里，大名鼎鼎的以实玛利。",
+        "必须得提一嘴，它并不是好读的小说，不在于遣词造句，而在于它夹叙夹议、时而插入完全科普意味章节（且错漏颇多）、炫耀似地卖弄与整蛊的写作风格，在我读时发生这样的事也是常有的：你弄丢了一段好句（简直像路边的野狗般常见）而想找回它以做摘录时，其难度不亚于在狂暴的太平洋中刻舟求剑。因为以实玛利的狂想漂洋过海，一轮轮拍在你脑海的滩岸上，留下或深或浅的渍印——完全由你思想的质地决定其深浅，纵使惊涛骇浪，途经如此漫长的征程，业已成为了一种轻柔的拍打，随后悄然退下，只留下星星点点银河般绚丽的乳白色海沫，无论如何这当然会激起你的丝丝愉悦（或许有催眠的功效），但这狂想的潮流本质上也必然形成一个个神圣的漩涡，《白鲸》便犹如忒修斯之船——人文史、博物学、圣经等潮湿古旧的漂浮在LCL之海上的烂木片被卷起、抛至空中，奇迹般组装成的这艘气宇磅礴的巨舰......不得不承认，就算它是艘十分可疑的舟，它总归是载着那位雅典君王斩杀了牛头人米诺陶洛斯。",
+        "所以我想问问：遇见佩科德号这样一艘宏伟的捕鲸船、遇见这样一群疯狂的捕鲸人（因为人的疯狂正是上天的理智！），你难道不会自愿地卷入其中，仅是为了目睹它将遭遇何等的命运吗？难道不会深陷在漩涡当中而对自己的心低语道：这仅是祂的温和的轭吗？",
+        "想笑就笑吧，我在高中时曾为此烦恼过：写一篇小说时，究竟采用第一人称还是第三人称呢？故事情节又该如何推演呢？《白鲸》会给你一个不错的范例，尽管在此之前已经有无数名篇就此问题做出过精彩的回应，不过截至目前（北京时间2026年11月22日06时57分）于我而言《白鲸》狂放不羁的排文方式是最有力的答案，不同于传统丝丝入扣的小说情节、不同于意识流作品抛却了故事情节，此书行文乃想写什么就写什么，同时主线剧情仍有条不紊地行进，正如同一棵参天大树，无可复归地向天国追去。虽然枝繁叶茂、硕果累累，映入你眼帘的依旧是它那高耸雄伟的主干——相对的，作为附属品，它硕大的果实也丝毫不差，若告诉你：吃下这果实，世间所有的罪恶便应运而生，你也会对此预言深信不疑，且毫不犹豫地囫囵吞下。总之小心了！它那引人入胜的——实是难以消化，以至于连最阴恶的毒蛇也只是怂恿他人尝试而非独吞。",
+        "至于剧情，我只能说，它确实就是想象中的那样，确实就是当你看见一本名叫《白鲸》的小说时，所有人都会想象的那样。不过即便你早知道蒙娜丽莎的尊容，在亲眼见到属于你的蒙娜丽莎之前，所有人也都必须去一趟卢浮宫，不是么？至少我敢担保，在前三十章，它绝对是标准的精彩绝伦的故事。",
+        "但我不能说关于它的再详细的一个字儿了，为了读《白鲸》，我连一直想玩的边狱巴士都没有去玩......同样的，请允许我在保持其神秘感的前提下推荐这本书，尽管它已经是不废江河的名作，你或许大概预览过它，那请你将它忘却吧，如同见鬼一般避开有关它的记忆吧，在我们这个欢脱而忧愁善感的年纪有什么冗杂之事是绝难忘却的呢？接着翻开《白鲸》，踏上这片膏腴之壤。"
+      ]},
+      { h: "后世的君子你们好啊", paras: [
+        "你的卡通滚木根本没技巧。"
+      ]}
+    ]
+  },
+  {
+    date: "2026.12.14",
+    title: "没什么，只是想让你看看......",
+    sections: [
+      { h: "两个小宝宝", paras: [
+        "<img src=\"two-babies.jpg\" alt=\"两个小宝宝\">"
+      ]}
+    ]
+  }
+];
+
+
+/* 读取网址里的 #1 #2 ……，决定显示第几篇 */
+function currentIdx(){
+  var h = parseInt(window.location.hash.replace('#',''), 10);
+  return (isNaN(h) || h < 1 || h > POSTS.length) ? 0 : h - 1;
+}
+
+/* 渲染当前文章 + 翻页按钮。翻页只变 # 号、页面不重载，所以必须重新调用它 */
+function render(){
+  var idx = currentIdx();
+  var p = POSTS[idx];
+
+  document.title = p.title + ' · 猜与想';
+  document.getElementById('artDate').textContent = p.date;
+  document.getElementById('artTitle').textContent = p.title;
+    document.getElementById('artBody').innerHTML = p.sections.map(function(s){
+    return '<h2 class="sec-h">' + s.h + '</h2>' +
+           s.paras.map(function(t){ return '<p>' + t + '</p>'; }).join('');
+  }).join('');
+
+  var prev = document.getElementById('prevLink');
+  var next = document.getElementById('nextLink');
+  if(idx > 0){
+    prev.className = 'prev';
+    prev.href = '#' + idx;
+    document.getElementById('prevTitle').textContent = POSTS[idx-1].title;
+  }else{
+    prev.className = 'prev placeholder';
+    prev.removeAttribute('href');
+  }
+  if(idx < POSTS.length - 1){
+    next.className = 'next';
+    next.href = '#' + (idx+2);
+    document.getElementById('nextTitle').textContent = POSTS[idx+1].title;
+  }else{
+    next.className = 'next placeholder';
+    next.removeAttribute('href');
+  }
+
+  /* 只有一篇文章时，整块翻页区隐藏，不留空白 */
+  document.querySelector('.pager').style.display = POSTS.length > 1 ? '' : 'none';
+
+  /* 重新播放一次淡入动画，让翻页有反馈 */
+  var card = document.querySelector('.article-card');
+  card.style.animation = 'none';
+  void card.offsetWidth;
+  card.style.animation = '';
+}
+
+/* 给上一篇 / 下一篇绑点击：改网址并立刻渲染（双保险，确保一定翻页） */
+function goTo(n){
+  window.location.hash = '#' + n;
+  render();
+  window.scrollTo(0, 0);
+}
+document.getElementById('prevLink').addEventListener('click', function(e){
+  e.preventDefault();
+  var i = currentIdx();
+  if(i > 0){ goTo(i); }
+});
+document.getElementById('nextLink').addEventListener('click', function(e){
+  e.preventDefault();
+  var i = currentIdx();
+  if(i < POSTS.length - 1){ goTo(i + 2); }
+});
+
+/* 网址 # 号从外部变化（如从首页点进来）时也重新渲染 */
+window.addEventListener('hashchange', function(){
+  render();
+  window.scrollTo(0, 0);
+});
+
+render();
+</script>
+</body>
+</html>
